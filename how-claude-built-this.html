@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Claude Built This</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1f24;--muted:#6b6f78;--line:#dcdde0;--panel:#f1f1ef}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--fg:#ececee;--muted:#9a9ea8;--line:#2d3037;--panel:#1e2126}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:40px max(16px,env(safe-area-inset-left)) 64px}
+main{max-width:720px;margin:0 auto}
+h1{font-size:34px;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 8px}
+p,li{max-width:68ch}
+.sub{color:var(--muted);margin:0 0 24px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--panel);border-left:3px solid var(--line);font-size:15px}
+a{color:var(--fg)}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">&larr; Back to the visualization</a></p>
+<h1>How Claude built this</h1>
+<p class="sub">AI statement for the DDF Funders Network visualization.</p>
+
+<h2>Software tools</h2>
+<ul>
+<li><strong>Claude</strong> (Anthropic), working in Claude Code inside the Claude app. It did the research, wrote the code and built the spreadsheet.</li>
+<li><strong>Web search and page fetch</strong> inside Claude, used on the Doris Duke Foundation website and on outside sources for pooled-fund programs and for funder endowments.</li>
+<li><strong>Claude Sheets artifact</strong> for the program spreadsheet (DDF Multi-Funder Pooled Programs).</li>
+<li><strong>Plain HTML, CSS, JavaScript and SVG</strong>, no charting library. The spring layout is a small force simulation written for this page, with an invisible hub per program so that funders of the same program cluster.</li>
+<li><strong>Playwright (headless Chromium)</strong> to screenshot the page and check it for script errors.</li>
+<li><strong>GitHub Pages</strong> for hosting.</li>
+</ul>
+
+<h2>Key prompts</h2>
+<blockquote>Can you search the Doris Duke Website and also the internet to find all the instances of grant programs in which multiple funders pooled funds together. For example Humanity AI. Create a spreadsheet of all these programs organized by the DDF program such as Arts or Nature or Health.</blockquote>
+<blockquote>create a simple network visualization of the funders DDF has worked together with on programs. Make the nodes funders, edges the size of the funding, and the layout spring. Keep it the style minimalist.</blockquote>
+<blockquote>If funders cofund the same program, add link between them. Make those links without DDF lighter. Cluster them together since these are the same program. Add a year filter and a filter for the DDF program. size the nodes by the funders endowment. Make sure the label names of the DDF Program matches the official names on the DDF website. color the nodes by the program.</blockquote>
+<p>Later prompts refined the interface: a play button for the timeline with the year shown large in the corner, a side panel listing funders and programs, scroll-to-zoom, lighter and thinner labels for funders with one program, larger tap targets, and a collapsed &ldquo;About this data&rdquo; section.</p>
+
+<h2>How accuracy and usability were checked</h2>
+<p><strong>Program names.</strong> Claude read the Doris Duke Foundation navigation and used its official program names: Arts, Environment, Medical Research and Child Well-being. Building Bridges is left out because no multi-funder program turned up for it.</p>
+<p><strong>Sources.</strong> Each program in the spreadsheet carries a source link. Where a page was blocked or paywalled, Claude used search snippets and other sources and said so.</p>
+<p><strong>Gaps shown, not filled.</strong> Many funders have no endowment figure I could find. They appear as small hollow dots and are labeled in the legend. Sources give a program's total, not each funder's share, so link width reflects the whole program&rsquo;s size. Programs with no published size draw as hairlines.</p>
+<p><strong>Assumptions.</strong> Humanity AI is placed under Arts and the STEMM Opportunity Alliance under Medical Research. Program years and several endowment figures come from secondary sources (see &ldquo;About this data&rdquo; on the main page).</p>
+<p><strong>Usability.</strong> Claude loaded the page in a headless browser, clicked through the filters, the timeline, the side panel and the back buttons, and checked screenshots in dark mode and for script errors. Phone width was not tested in a real browser. Funder website links were written from memory and not all were opened.</p>
+
+<h2>What I checked myself</h2>
+<p><small>Replace this section with what you actually did before submitting, for example: opened the source links for each program, compared the funder lists against the foundation&rsquo;s pages, tested the page on your phone, clicked the website links.</small></p>
+</main>
+</body>
+</html>
